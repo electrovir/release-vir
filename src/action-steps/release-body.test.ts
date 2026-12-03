@@ -94,7 +94,7 @@ Compare: [v0.0.1...v0.0.2](https://github.com/owner/repo/compare/v0.0.1...v0.0.2
     this is a body`,
         },
         {
-            it: 'truncates a long message',
+            it: 'keeps a long message on one line',
             inputs: [
                 {
                     tag: 'v0.0.1',
@@ -121,8 +121,7 @@ Compare: [v0.0.1...v0.0.2](https://github.com/owner/repo/compare/v0.0.1...v0.0.2
 
 ## Commits
 
- - hash (author): git commit message that is way too long it just keeps going on and on it needs to be really long for...
-    ...this to actually wrap
+ - hash (author): git commit message that is way too long it just keeps going on and on it needs to be really long for this to actually wrap
     this is a body`,
         },
         {
@@ -171,8 +170,7 @@ Compare: [v0.0.1...v0.0.2](https://github.com/owner/repo/compare/v0.0.1...v0.0.2
 
 ## Commits
 
- - hash (author): git commit message that is way too long it just keeps going on and on it needs to be really long for...
-    ...this to actually wrap
+ - hash (author): git commit message that is way too long it just keeps going on and on it needs to be really long for this to actually wrap
     this is a body
  - hash 2 (author 2): basic message
  - hash 3 (author 3): basic message

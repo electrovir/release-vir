@@ -21,21 +21,16 @@ export function createReleaseBody(
     >,
 ): string {
     const commitLines = commits.map((commit) => {
-        const truncatedTitle = commit.message.slice(0, 100).trim();
-        const leftoverTitle = commit.message.slice(100).trim();
         const [
             ,
             titlePrefixForBolding,
             restOfTheTitle,
             // eslint-disable-next-line sonarjs/slow-regex
-        ] = safeMatch(truncatedTitle, /(\[[^\]]+?\])(.+)/);
+        ] = safeMatch(commit.message, /(\[[^\]]+?\])(.+)/);
 
-        const fullMessage = [
-            titlePrefixForBolding
-                ? `**${titlePrefixForBolding}**${restOfTheTitle}`
-                : truncatedTitle,
-            leftoverTitle ? '...' : '',
-        ].join('');
+        const fullMessage = titlePrefixForBolding
+            ? `**${titlePrefixForBolding}**${restOfTheTitle}`
+            : commit.message;
 
         const indentedBody = filterMap(
             commit.body.split('\n'),
@@ -49,17 +44,12 @@ export function createReleaseBody(
             check.isTruthy,
         ).join('\n');
 
-        const fullBody = [
-            leftoverTitle ? '    ...' + leftoverTitle + '\n' : '',
-            indentedBody,
-        ].join('');
-
         return [
             ' - ',
             commit.hash,
             ` (${commit.author}): `,
             fullMessage,
-            fullBody ? '\n' + fullBody : '',
+            indentedBody ? '\n' + indentedBody : '',
         ].join('');
     });
 
