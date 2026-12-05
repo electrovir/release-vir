@@ -1,4 +1,4 @@
-import {AnyObject, log, logColors, type LogColorKey} from '@augment-vir/common';
+import {log, logColors, type AnyObject, type LogColorKey} from '@augment-vir/common';
 
 /** Log a JSON object in such a way that it'll render correctly in GitHub's workflow logs. */
 export function logJson(json: AnyObject | undefined, logType: LogColorKey | `${LogColorKey}`) {

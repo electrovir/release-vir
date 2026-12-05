@@ -11,7 +11,9 @@ async function runAction() {
      * Wait because GitHub is slow to update, which causes race conditions with this action being
      * triggered and it reading the data.
      */
-    await wait({seconds: 10});
+    await wait({
+        seconds: 10,
+    });
 
     try {
         const params = loadActionParams();
@@ -39,12 +41,13 @@ async function runAction() {
         logJson(commits, 'faint');
 
         const existingRelease = await wrapInTry(
-            () =>
-                params.octokit.rest.repos.getReleaseByTag({
+            () => {
+                return params.octokit.rest.repos.getReleaseByTag({
                     owner: params.repo.owner,
                     repo: params.repo.repo,
                     tag: params.tagName,
-                }),
+                });
+            },
             {
                 fallbackValue: undefined,
             },

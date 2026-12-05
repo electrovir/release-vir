@@ -3,7 +3,7 @@ import {getOctokit, context as githubContext} from '@actions/github';
 import {removePrefix, safeMatch} from '@augment-vir/common';
 import {existsSync} from 'node:fs';
 import {valid} from 'semver';
-import simpleGit from 'simple-git';
+import {simpleGit} from 'simple-git';
 
 export type ActionParams = ReturnType<typeof loadActionParams>;
 
@@ -16,12 +16,18 @@ export function loadActionParams() {
         throw new Error(`Failed to extract a tag name from given ref: '${githubContext.ref}'`);
     }
 
-    const semVersion = removePrefix({value: tagName, prefix: 'v'});
+    const semVersion = removePrefix({
+        value: tagName,
+        prefix: 'v',
+    });
     if (!valid(semVersion)) {
         throw new Error(`Tag version is not valid semver: '${semVersion}'`);
     }
 
-    const includeNpmPack: boolean = getInput('include_npm_pack', {trimWhitespace: true}) === 'true';
+    const includeNpmPack: boolean =
+        getInput('include_npm_pack', {
+            trimWhitespace: true,
+        }) === 'true';
 
     const repoDir = process.env.GITHUB_WORKSPACE;
     if (!repoDir || !existsSync(repoDir)) {
@@ -30,7 +36,9 @@ export function loadActionParams() {
 
     const repo = githubContext.repo;
 
-    const token = getInput('token', {trimWhitespace: true});
+    const token = getInput('token', {
+        trimWhitespace: true,
+    });
     if (!token) {
         throw new Error('Missing token GitHub Action input.');
     }

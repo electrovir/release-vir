@@ -48,7 +48,12 @@ export async function listCommitsSinceLastVersion(
         '%an',
         '%s',
         '%b',
-    ].join(wrapString({value: valueBoundary, wrapper: ' '}));
+    ].join(
+        wrapString({
+            value: valueBoundary,
+            wrapper: ' ',
+        }),
+    );
 
     const logOptions = [
         '--no-pager',

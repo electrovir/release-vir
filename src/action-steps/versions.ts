@@ -67,7 +67,10 @@ async function getAllVersions(git: Readonly<SimpleGit>) {
         allCurrentTags,
         (tag) => {
             return {
-                version: removePrefix({value: tag, prefix: 'v'}),
+                version: removePrefix({
+                    value: tag,
+                    prefix: 'v',
+                }),
                 tag,
             };
         },

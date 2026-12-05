@@ -2,7 +2,7 @@ import {check} from '@augment-vir/assert';
 import {filterMap, safeMatch, type SelectFrom} from '@augment-vir/common';
 import type {ActionParams} from '../util/action-params.js';
 import type {Commit} from './list-commits.js';
-import {TaggedVersion} from './versions.js';
+import {type TaggedVersion} from './versions.js';
 
 export function createReleaseBody(
     previous: Readonly<Pick<TaggedVersion, 'tag'>> | undefined,
@@ -25,8 +25,7 @@ export function createReleaseBody(
             ,
             titlePrefixForBolding,
             restOfTheTitle,
-            // eslint-disable-next-line sonarjs/slow-regex
-        ] = safeMatch(commit.message, /(\[[^\]]+?\])(.+)/);
+        ] = safeMatch(commit.message, /^(\[[^\]]+\])(.+)/);
 
         const fullMessage = titlePrefixForBolding
             ? `**${titlePrefixForBolding}**${restOfTheTitle}`
